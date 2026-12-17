@@ -370,22 +370,99 @@
 }
 
 
-/* Portfolio direction — creative design and digital marketing */
-.hero .home-hero-title{font-size:clamp(4rem,9.3vw,9rem);line-height:.94}
-.creative-practice{margin-bottom:100px}
-.work-category-heading{margin:0 0 32px;font-size:clamp(1.7rem,2.5vw,2.5rem);font-weight:700;letter-spacing:-.045em;line-height:1.1}
-.creative-practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.creative-practice-grid article{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:26px 0 12px;min-width:0}
-.creative-practice-grid h4{font-size:clamp(1.3rem,2vw,1.85rem);letter-spacing:-.035em;line-height:1.15;margin:0 0 16px}
-.creative-practice-grid p{margin:0 0 12px;color:var(--muted);font-size:1rem;line-height:1.6;max-width:36ch}
-.creative-practice-grid .tags{margin-top:auto;flex-wrap:wrap;padding-top:16px}
+/* Portfolio direction — motion-web | editorial index, native CSS motion */
+.portfolio-home{
+  --motion-fast:180ms;
+  --motion-standard:320ms;
+  --motion-slow:760ms;
+  --motion-expo:cubic-bezier(.16,1,.3,1);
+  --motion-circ:cubic-bezier(0,.55,.45,1);
+}
+.portfolio-home .hero .home-hero-title{font-size:clamp(4rem,9.3vw,9rem);line-height:.94;overflow:visible}
+.portfolio-home .hero-line-clip{display:block;overflow:clip;padding-block:.065em .14em;margin-block:-.065em -.14em}
+.hero-line-inner{display:block;transform:none}
+.portfolio-home .hero-line-clip:nth-child(2) .hero-line-inner{transform:none}
+@media(prefers-reduced-motion:no-preference){
+  .portfolio-home .hero-line-inner{animation:portfolioTitleWipe var(--motion-slow) var(--motion-expo) both;animation-delay:100ms}
+  .portfolio-home .hero-line-clip:nth-child(2) .hero-line-inner{animation-delay:220ms}
+}
+@keyframes portfolioTitleWipe{from{transform:translateY(120%)}to{transform:translateY(0)}}
+
+/* A quiet, typographic services index — no mock project cards. */
+.portfolio-home .section-heading,.portfolio-home .project-card{animation:none;opacity:1;transform:none}
+.portfolio-home .section-heading{margin-bottom:52px}
+.creative-practice{margin-bottom:128px}
+.work-category-heading{margin:0 0 30px;font-size:clamp(1.5rem,2.2vw,2.2rem);font-weight:700;letter-spacing:-.045em;line-height:1.15}
+.creative-practice-list{border-bottom:1px solid var(--line)}
+.practice-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:baseline;gap:clamp(24px,6vw,96px);padding:35px 0;position:relative}
+.practice-row::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line);transform-origin:left;transform:scaleX(1)}
+.practice-row h4{font-size:clamp(1.7rem,3.7vw,3.9rem);letter-spacing:-.055em;line-height:1.05;margin:0;font-weight:600;overflow-wrap:anywhere}
+.practice-row p{margin:0;color:var(--muted);font-size:1rem;line-height:1.65;max-width:42ch}
+
+/* Tempo is the one featured project: use the original interface exports. */
 .product-work{scroll-margin-top:24px}
+.tempo-featured-stage{display:grid;place-items:center;background:#d9d3ee;overflow:hidden;min-height:440px;padding:clamp(32px,5.5vw,84px);isolation:isolate}
+.tempo-screen-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.2vw,44px);width:min(100%,610px);align-items:center}
+.tempo-featured-screen{margin:0;min-width:0;transform:none}
+.tempo-featured-today{transform:translateY(-12px)}
+.tempo-featured-insights{transform:translateY(12px)}
+.tempo-featured-screen img{display:block;width:100%;height:auto;border-radius:8.5%;transform:none;transition:transform var(--motion-slow) var(--motion-expo)}
+.tempo-featured-card .project-arrow{transition:background var(--motion-fast) ease,transform var(--motion-standard) var(--motion-circ)}
+.tempo-featured-card .project-copy h3{transition:color var(--motion-fast) ease}
+@media(hover:hover) and (pointer:fine){
+  .tempo-featured-card:hover .tempo-featured-today img{transform:translateX(-8px) rotate(-1.8deg)}
+  .tempo-featured-card:hover .tempo-featured-insights img{transform:translateX(8px) rotate(1.8deg)}
+  .tempo-featured-card:hover .project-copy h3{color:var(--acid)}
+  .portfolio-home .ticker:hover>div{animation-play-state:paused}
+}
+
+/* Scroll drives a curtain-like rule reveal, then the opposing screen motion.
+   Unsupported browsers always see the finished state. */
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .practice-row::before{animation:practiceRule linear both;animation-timeline:view();animation-range:entry 4% cover 28%}
+    .tempo-featured-today{animation:tempoTodayScroll linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    .tempo-featured-insights{animation:tempoInsightsScroll linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  }
+}
+@keyframes practiceRule{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes tempoTodayScroll{from{transform:translateY(38px)}to{transform:translateY(-12px)}}
+@keyframes tempoInsightsScroll{from{transform:translateY(-24px)}to{transform:translateY(12px)}}
+
+/* Interaction and mobile fallbacks. */
+.portfolio-home a:focus-visible{outline:2px solid var(--acid);outline-offset:5px}
+.portfolio-home .site-nav nav a{display:inline-flex;align-items:center;min-height:44px}
+.portfolio-home .site-nav nav a::after{bottom:8px}
+.portfolio-home .site-nav .wordmark{display:inline-flex;align-items:center;min-height:44px}
+.portfolio-home .footer a{display:inline-flex;min-height:44px;align-items:center}
+.portfolio-home .footer{align-items:center}
+.portfolio-home .circle-link:active,.tempo-featured-card:active .project-arrow{transform:scale(.96)}
+.portfolio-skip{position:absolute;z-index:30;top:12px;left:20px;transform:translateY(-150%);padding:12px 18px;background:var(--ink);color:var(--white)}
+.portfolio-skip:focus{transform:translateY(0)}
 @media(max-width:760px){
-  .hero .home-hero-title{font-size:clamp(2.65rem,11.3vw,5rem);line-height:.98}
-  .hero .availability{line-height:1.4;max-width:100%}
-  .hero .availability span{flex:0 0 8px}
-  .creative-practice{margin-bottom:70px}
-  .creative-practice-grid{grid-template-columns:1fr;gap:20px}
-  .creative-practice-grid article{padding:23px 0 10px}
-  .work-category-heading{margin-bottom:24px}
+  .portfolio-home .hero .home-hero-title{font-size:clamp(2.65rem,11.3vw,5rem);line-height:.98}
+  .portfolio-home .hero .availability{line-height:1.4;max-width:100%}
+  .portfolio-home .hero .availability span{flex:0 0 8px}
+  .portfolio-home .section-heading{margin-bottom:36px}
+  .creative-practice{margin-bottom:75px}
+  .work-category-heading{margin-bottom:23px}
+  .practice-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:23px 0 26px}
+  .practice-row h4{font-size:clamp(1.65rem,5.7vw,2.4rem)}
+  .practice-row p{font-size:.97rem;max-width:52ch}
+  .tempo-featured-stage{min-height:0;padding:35px 22px}
+  .tempo-screen-pair{width:min(100%,520px);gap:16px}
+  .tempo-featured-today,.tempo-featured-insights{transform:none;animation:none}
+}
+@media(max-width:480px){
+  .tempo-screen-pair{grid-template-columns:minmax(0,1fr);width:min(100%,244px)}
+  .tempo-featured-insights{display:none}
+  .portfolio-home .hero-bottom p{max-width:none;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html:has(.portfolio-home){scroll-behavior:auto}
+  .portfolio-home *, .portfolio-home *::before,.portfolio-home *::after{animation:none!important;transition:none!important}
+  .portfolio-home .home-reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .portfolio-home .hero-line-inner{transform:none!important}
+  .portfolio-home .tempo-featured-screen img{transform:none!important}
+  .portfolio-home .practice-row::before{transform:scaleX(1)!important}
 }
