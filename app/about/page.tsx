@@ -1,7 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -31,13 +29,12 @@ const localIcons: Record<string,string> = {
 };
 
 export default function AboutPage() {
-  const portrait = existsSync(join(process.cwd(), "public", "evelyn-portrait.webp"));
   return <main className={styles.page} id="top">
     <header className="site-nav shell"><Link className="wordmark" href="/" aria-label="Evelyn Li home">EL<span>.</span></Link><nav aria-label="Main navigation"><Link href="/#work">Work</Link><Link href="/about" aria-current="page">About</Link><a href="mailto:hello@evelynli.work">Contact</a></nav></header>
     <div className={styles.wrap}>
       <section className={styles.hero}>
         <div className={styles.intro}><p className={styles.kicker}>01 / ABOUT ME · NEW YORK</p><h1>Hi, I’m<br/>Evelyn Li<span>.</span></h1><h2>Creative Designer &amp; Marketing Professional</h2><p>I’m a New York-based creative designer and marketing professional with a background in Integrated Design &amp; Media from New York University.</p><p>My work spans visual design, social media, video production, and digital experiences. My marketing management experience informs how I approach audience needs, brand identity, and business objectives.</p><a className={styles.contact} href="mailto:hello@evelynli.work">Get in touch <span aria-hidden="true">↗</span></a></div>
-        {portrait ? <figure className={styles.portrait}><img src="/evelyn-portrait.webp" alt="Evelyn Li at her graduation" width="1020" height="1457"/><figcaption>NEW YORK · EVELYN LI</figcaption></figure> : <div className={styles.typePanel} aria-hidden="true"><span>EL.</span><small>DESIGN / MARKETING / MEDIA</small></div>}
+        <figure className={styles.portrait}><img src="/evelyn-portrait.webp" alt="Evelyn Li at her graduation" width="1020" height="1457"/><figcaption>NEW YORK · EVELYN LI</figcaption></figure>
       </section>
       <section className={styles.section}><div className={styles.sectionHead}><p className={styles.kicker}>02 / CAREER</p><h2>Experience</h2></div><div className={styles.entries}>{experience.map(([company,role,date],i)=><article className={styles.entry} key={role}><span className={styles.index}>0{i+1}</span><div><h3>{company}</h3><p>{role}</p></div><time>{date}</time></article>)}<article className={styles.entry}><span className={styles.index}>05</span><div><h3>New York University</h3><p>Integrated Design &amp; Media</p></div><span className={styles.date}>Education</span></article></div></section>
       <section className={styles.section}><div className={styles.sectionHead}><p className={styles.kicker}>03 / TOOLKIT</p><h2>Skills &amp; Tools</h2></div><div className={styles.skills}>{skills.map(([category,items])=><div className={styles.skillRow} key={category}><h3>{category}</h3><ul>{items.map(item=><li key={item}>{marks[item] && <span className={styles.mark} aria-hidden="true"><img src={localIcons[item] ? "data:image/svg+xml,"+encodeURIComponent(localIcons[item]) : "https://api.iconify.design/"+marks[item].replace(":","/")+".svg?color=%23ffffff"} alt="" width="22" height="22" style={{objectFit:"contain"}}/></span>}{item}</li>)}</ul></div>)}</div></section>
