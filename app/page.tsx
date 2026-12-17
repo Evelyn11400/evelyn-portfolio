@@ -34,7 +34,7 @@ export default function Home() {
     </section>
     <div className="ticker home-reveal home-reveal-5" aria-hidden="true"><div>{[...capabilities,...capabilities].map((item,i)=><span key={`${item}-${i}`}>{item}<b>✦</b></span>)}</div></div>
     <section className="work-section shell" id="work">
-      <div className="section-heading"><span aria-hidden="true">01</span><h2>Selected work</h2><p>Digital campaigns, visual storytelling and thoughtful product experiences.</p></div>
+      <div className="section-heading"><h2>Selected work</h2><p>Digital campaigns, visual storytelling and thoughtful product experiences.</p></div>
       <div className={styles.grid}>
         {[
           {title:"Social Media & Marketing",desc:"Campaign design, social content, email and SMS marketing.",kind:"social",number:"01"},
@@ -48,7 +48,7 @@ export default function Home() {
         <Link className={styles.card} href="/work/tempo" id="product-design">
           <div className={styles.meta}><span>04 / Product Design</span><span>2025</span></div>
           <div className={styles.visual}><TempoPreview/></div>
-          <h3>Product Design <span aria-hidden="true">↗</span></h3><p>Tempo — an energy-aware calendar. Explore the case study.</p>
+          <h3>Product Design</h3><p>Tempo — an energy-aware calendar. Explore the case study.</p>
         </Link>
       </div>
     </section>
