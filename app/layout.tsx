@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Evelyn Li — UI/UX Designer",
-  description: "Evelyn Li is a UI/UX designer creating clear workflows and thoughtful digital experiences for work and everyday life.",
+  title: "Evelyn Li — Digital Designer & Creative Marketer",
+  description: "Evelyn Li is a digital designer and creative marketer focused on social media, short-form video, visual design and digital experiences.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 

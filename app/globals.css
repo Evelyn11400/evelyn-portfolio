@@ -368,3 +368,24 @@
   .shiftline-decision-copy{grid-area:copy}
   .shiftline-product-screen{grid-area:screen}
 }
+
+
+/* Portfolio direction — creative design and digital marketing */
+.hero .home-hero-title{font-size:clamp(4rem,9.3vw,9rem);line-height:.94}
+.creative-practice{margin-bottom:100px}
+.work-category-heading{margin:0 0 32px;font-size:clamp(1.7rem,2.5vw,2.5rem);font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.creative-practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.creative-practice-grid article{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:26px 0 12px;min-width:0}
+.creative-practice-grid h4{font-size:clamp(1.3rem,2vw,1.85rem);letter-spacing:-.035em;line-height:1.15;margin:0 0 16px}
+.creative-practice-grid p{margin:0 0 12px;color:var(--muted);font-size:1rem;line-height:1.6;max-width:36ch}
+.creative-practice-grid .tags{margin-top:auto;flex-wrap:wrap;padding-top:16px}
+.product-work{scroll-margin-top:24px}
+@media(max-width:760px){
+  .hero .home-hero-title{font-size:clamp(2.65rem,11.3vw,5rem);line-height:.98}
+  .hero .availability{line-height:1.4;max-width:100%}
+  .hero .availability span{flex:0 0 8px}
+  .creative-practice{margin-bottom:70px}
+  .creative-practice-grid{grid-template-columns:1fr;gap:20px}
+  .creative-practice-grid article{padding:23px 0 10px}
+  .work-category-heading{margin-bottom:24px}
+}
