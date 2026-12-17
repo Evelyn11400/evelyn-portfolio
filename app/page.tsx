@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./home-work.module.css";
 
 const capabilities = [
   "Digital Design", "Social Media", "Video Editing", "Brand Design",
@@ -23,7 +24,7 @@ function TempoPreview() {
 }
 
 export default function Home() {
-  return <main className="portfolio-home" id="main">
+  return <main className={`portfolio-home ${styles.home}`} id="main">
     <a className="portfolio-skip" href="#work">Skip to selected work</a>
     <header className="site-nav shell"><Link className="wordmark" href="#top" aria-label="Evelyn Li home">EL<span>.</span></Link><nav aria-label="Main navigation"><Link href="#work">Work</Link><Link href="/about">About</Link><a href="mailto:hello@evelynli.work">Contact</a></nav></header>
     <section className="hero shell home-hero-motion" id="top">
@@ -34,31 +35,22 @@ export default function Home() {
     <div className="ticker home-reveal home-reveal-5" aria-hidden="true"><div>{[...capabilities,...capabilities].map((item,i)=><span key={`${item}-${i}`}>{item}<b>✦</b></span>)}</div></div>
     <section className="work-section shell" id="work">
       <div className="section-heading"><span aria-hidden="true">01</span><h2>Selected work</h2><p>Digital campaigns, visual storytelling and thoughtful product experiences.</p></div>
-      <section className="creative-practice" aria-labelledby="creative-heading">
-        <h3 className="work-category-heading" id="creative-heading">Creative practice</h3>
-        <div className="creative-practice-list">
-          <article className="practice-row">
-            <h4>Social Media &amp; Marketing</h4>
-            <p>Audience-focused campaigns and social content for Instagram and Xiaohongshu. Email and SMS promotions connect brand messaging with customer engagement.</p>
-          </article>
-          <article className="practice-row">
-            <h4>Video &amp; Motion</h4>
-            <p>Short-form video editing for Reels, TikTok and Xiaohongshu, with a focus on pacing, visual storytelling and captions.</p>
-          </article>
-          <article className="practice-row">
-            <h4>Brand &amp; Visual Design</h4>
-            <p>Visual design for promotional campaigns, menus and digital graphics. Consistent layouts and typography bring brand messaging to life.</p>
-          </article>
-        </div>
-      </section>
-      <section className="product-work" id="product-design" aria-labelledby="product-heading">
-      <h3 className="work-category-heading" id="product-heading">Product design</h3>
-      <Link className="project-card tempo-featured-card" href="/work/tempo">
-        <div className="project-meta"><span>01 Case Study</span><span>2025</span></div><TempoPreview/>
-        <div className="project-copy"><div><h3>Tempo</h3><p>Planning life around energy, not just time.</p></div><span className="project-arrow"><span className="project-arrow-char" aria-hidden="true">↗</span></span></div>
-        <div className="tags"><span>UX Research</span><span>Product Strategy</span><span>Mobile UI</span></div>
-      </Link>
-      </section>
+      <div className={styles.grid}>
+        {[
+          {title:"Social Media & Marketing",desc:"Campaign design, social content, email and SMS marketing.",kind:"social",number:"01"},
+          {title:"Video & Motion",desc:"Short-form video editing, visual storytelling and motion.",kind:"video",number:"02"},
+          {title:"Brand & Visual Design",desc:"Promotional graphics, editorial layouts and brand visuals.",kind:"brand",number:"03"},
+        ].map(item=><article className={styles.card} key={item.kind}>
+          <div className={styles.meta}><span>{item.number} / {item.title}</span><span>In progress</span></div>
+          <div className={styles.visual}><img src={"/placeholders/"+item.kind+".svg"} alt={item.title+" illustrative placeholder"} width={800} height={600}/></div>
+          <h3>{item.title}</h3><p>{item.desc}</p>
+        </article>)}
+        <Link className={styles.card} href="/work/tempo" id="product-design">
+          <div className={styles.meta}><span>04 / Product Design</span><span>2025</span></div>
+          <div className={styles.visual}><TempoPreview/></div>
+          <h3>Product Design <span aria-hidden="true">↗</span></h3><p>Tempo — an energy-aware calendar. Explore the case study.</p>
+        </Link>
+      </div>
     </section>
     <footer className="footer shell"><p>© 2026 Evelyn Li</p><div><a href="mailto:hello@evelynli.work">Email</a><a href="#top">Back to top ↑</a></div></footer>
   </main>;
